@@ -12,8 +12,8 @@ def render_watchlist():
     """Renders the Watchlist page"""
     st.markdown('<p class="main-header">📋 Watchlist</p>', unsafe_allow_html=True)
 
-    if 'watchlist' not in st.session_state:
-        st.session_state.watchlist = ['AAPL', 'MSFT', 'GOOGL', 'NVDA', 'TSLA']
+    if "watchlist" not in st.session_state:
+        st.session_state.watchlist = ["AAPL", "MSFT", "GOOGL", "NVDA", "TSLA"]
 
     col1, col2 = st.columns([3, 1])
     with col1:
@@ -30,18 +30,20 @@ def render_watchlist():
         watchlist_data = []
         for ticker in st.session_state.watchlist:
             data, quality = fetch_stock_data_cached(ticker)
-            if data and data.get('price'):
+            if data and data.get("price"):
                 scores = calculate_score(data)
-                q_score = quality.get('overall_score', 70) if isinstance(quality, dict) else 70
-                watchlist_data.append({
-                    'Ticker': ticker,
-                    'Name': (data.get('name', ticker) or ticker)[:25],
-                    'Price': f"${data.get('price', 0):.2f}",
-                    'Change': f"{data.get('change_percent', 0):+.2f}%",
-                    'Score': f"{scores['percentage']:.0f}%",
-                    'Quality': f"{q_score:.0f}",
-                    'Rating': scores['rating'],
-                })
+                q_score = quality.get("overall_score", 70) if isinstance(quality, dict) else 70
+                watchlist_data.append(
+                    {
+                        "Ticker": ticker,
+                        "Name": (data.get("name", ticker) or ticker)[:25],
+                        "Price": f"${data.get('price', 0):.2f}",
+                        "Change": f"{data.get('change_percent', 0):+.2f}%",
+                        "Score": f"{scores['percentage']:.0f}%",
+                        "Quality": f"{q_score:.0f}",
+                        "Rating": scores["rating"],
+                    }
+                )
 
         if watchlist_data:
             df = pd.DataFrame(watchlist_data)
@@ -57,5 +59,5 @@ def render_watchlist():
                         st.rerun()
 
             st.markdown("---")
-            fig = create_comparison_chart(st.session_state.watchlist[:8], '3mo')
+            fig = create_comparison_chart(st.session_state.watchlist[:8], "3mo")
             st.plotly_chart(fig, use_container_width=True)

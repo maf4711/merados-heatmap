@@ -10,17 +10,17 @@ from . import get_stock_data, get_news, get_sentiment, get_api_status
 
 
 def main():
-    ticker = sys.argv[1] if len(sys.argv) > 1 else 'AAPL'
+    ticker = sys.argv[1] if len(sys.argv) > 1 else "AAPL"
 
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"  meradOS Multi-Source Data Test: {ticker}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
 
     # API Status
     print("\n📡 API Status:")
     status = get_api_status()
     for api, info in status.items():
-        avail = "✅" if info['available'] else "❌"
+        avail = "✅" if info["available"] else "❌"
         print(f"   {api}: {avail}")
 
     # Daten holen
@@ -55,8 +55,8 @@ def main():
         print(f"   Bullish: {sentiment.get('bullish_percent', 'N/A')}%")
         print(f"   Bearish: {sentiment.get('bearish_percent', 'N/A')}%")
 
-    print(f"\n{'='*60}\n")
+    print(f"\n{'=' * 60}\n")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

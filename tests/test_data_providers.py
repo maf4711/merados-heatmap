@@ -36,8 +36,7 @@ class TestDataSource:
 # DataQuality
 # ---------------------------------------------------------------------------
 class TestDataQuality:
-    def _make_quality(self, source=DataSource.FMP, freshness="live",
-                      completeness=100.0, reliability=90.0):
+    def _make_quality(self, source=DataSource.FMP, freshness="live", completeness=100.0, reliability=90.0):
         return DataQuality(
             source=source,
             freshness=freshness,
@@ -74,8 +73,7 @@ class TestDataQuality:
         assert q.overall_score == 70.0
 
     def test_overall_score_unknown_source(self):
-        q = self._make_quality(source=DataSource.UNKNOWN, freshness="stale",
-                               completeness=50.0)
+        q = self._make_quality(source=DataSource.UNKNOWN, freshness="stale", completeness=50.0)
         # 30 * 0.7 * 0.5 = 10.5
         assert q.overall_score == 10.5
 
@@ -114,6 +112,7 @@ class TestCacheManager:
         cache.set("quotes_cache", "MSFT", {"price": 400.0}, "FMP", ttl=0)
         # TTL=0 means already expired
         import time
+
         time.sleep(0.01)
         assert cache.get("quotes_cache", "MSFT") is None
 

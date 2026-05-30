@@ -17,15 +17,20 @@ Start: streamlit run app.py
 import streamlit as st
 import warnings
 
-warnings.filterwarnings('ignore')
+warnings.filterwarnings("ignore")
 
 from utils import (
-    MULTI_SOURCE_AVAILABLE, fetch_stock_data_cached,
+    MULTI_SOURCE_AVAILABLE,
+    fetch_stock_data_cached,
     get_api_status,
 )
 from routes import (
-    render_heatmap, render_analysis, render_news,
-    render_screener, render_watchlist, render_settings,
+    render_heatmap,
+    render_analysis,
+    render_news,
+    render_screener,
+    render_watchlist,
+    render_settings,
 )
 
 # ============================================================================
@@ -38,14 +43,15 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded",
     menu_items={
-        'Get Help': 'https://github.com/maf4711/merados-heatmap',
-        'Report a bug': 'https://github.com/maf4711/merados-heatmap/issues',
-        'About': '# meradOS Heatmap v3.0\nMulti-Source Stock Market Intelligence'
-    }
+        "Get Help": "https://github.com/maf4711/merados-heatmap",
+        "Report a bug": "https://github.com/maf4711/merados-heatmap/issues",
+        "About": "# meradOS Heatmap v3.0\nMulti-Source Stock Market Intelligence",
+    },
 )
 
 # Custom CSS
-st.markdown("""
+st.markdown(
+    """
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
@@ -134,19 +140,22 @@ st.markdown("""
     .api-active { background: rgba(16, 185, 129, 0.2); }
     .api-inactive { background: rgba(239, 68, 68, 0.2); }
 </style>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 # ============================================================================
 # SIDEBAR
 # ============================================================================
 
-st.sidebar.markdown('<div style="font-size:1.8rem;font-weight:700;text-align:center;padding:1rem;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">🔥 meradOS</div>', unsafe_allow_html=True)
+st.sidebar.markdown(
+    '<div style="font-size:1.8rem;font-weight:700;text-align:center;padding:1rem;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">🔥 meradOS</div>',
+    unsafe_allow_html=True,
+)
 st.sidebar.markdown("---")
 
 page = st.sidebar.radio(
-    "Navigation",
-    ["🗺️ Heatmap", "📊 Analysis", "📰 News", "🔍 Screener", "📋 Watchlist", "⚙️ Settings"],
-    index=0
+    "Navigation", ["🗺️ Heatmap", "📊 Analysis", "📰 News", "🔍 Screener", "📋 Watchlist", "⚙️ Settings"], index=0
 )
 
 st.sidebar.markdown("---")
@@ -155,19 +164,22 @@ quick_ticker = st.sidebar.text_input("Ticker", placeholder="AAPL, MSFT...")
 
 if quick_ticker:
     data, quality = fetch_stock_data_cached(quick_ticker.upper())
-    if data and data.get('price'):
-        change = data.get('change_percent', 0)
-        color = '#10b981' if change >= 0 else '#ef4444'
-        q_score = quality.get('overall_score', 70) if isinstance(quality, dict) else 70
-        st.sidebar.markdown(f"""
-        **{data.get('name', quick_ticker)[:20]}**
+    if data and data.get("price"):
+        change = data.get("change_percent", 0)
+        color = "#10b981" if change >= 0 else "#ef4444"
+        q_score = quality.get("overall_score", 70) if isinstance(quality, dict) else 70
+        st.sidebar.markdown(
+            f"""
+        **{data.get("name", quick_ticker)[:20]}**
 
-        Price: **${data.get('price', 0):.2f}**
+        Price: **${data.get("price", 0):.2f}**
 
         Change: <span style="color:{color}">{change:+.2f}%</span>
 
         Data Quality: **{q_score:.0f}/100**
-        """, unsafe_allow_html=True)
+        """,
+            unsafe_allow_html=True,
+        )
 
 # API Status in Sidebar
 if MULTI_SOURCE_AVAILABLE:
@@ -176,12 +188,13 @@ if MULTI_SOURCE_AVAILABLE:
 
     api_status = get_api_status()
     for api, info in api_status.items():
-        status = "✅" if info['available'] else "❌"
-        css_class = "api-active" if info['available'] else "api-inactive"
+        status = "✅" if info["available"] else "❌"
+        css_class = "api-active" if info["available"] else "api-inactive"
         st.sidebar.markdown(f'<div class="api-status {css_class}">{status} {api.upper()}</div>', unsafe_allow_html=True)
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("""
+st.sidebar.markdown(
+    """
 <small style="color:#9ca3af;">
 **meradOS Heatmap** v3.0
 
@@ -190,7 +203,9 @@ SQLite Cache • Quality Scores
 
 [GitHub](https://github.com/maf4711/merados-heatmap)
 </small>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)
 
 # ============================================================================
 # PAGE ROUTING
@@ -214,9 +229,12 @@ elif page == "⚙️ Settings":
 # ============================================================================
 
 st.markdown("---")
-st.markdown("""
+st.markdown(
+    """
 <div style="text-align:center;color:#9ca3af;padding:1rem;">
     <small>🔥 <strong>meradOS Heatmap</strong> v3.0 • Multi-Source Data Engine •
     <a href="https://github.com/maf4711/merados-heatmap" style="color:#667eea;">GitHub</a></small>
 </div>
-""", unsafe_allow_html=True)
+""",
+    unsafe_allow_html=True,
+)

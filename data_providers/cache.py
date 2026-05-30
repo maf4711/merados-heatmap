@@ -23,7 +23,7 @@ class CacheManager:
         cursor = conn.cursor()
 
         # Quotes Cache
-        cursor.execute('''
+        cursor.execute("""
             CREATE TABLE IF NOT EXISTS quotes_cache (
                 ticker TEXT PRIMARY KEY,
                 data TEXT,
@@ -31,10 +31,10 @@ class CacheManager:
                 timestamp REAL,
                 ttl INTEGER
             )
-        ''')
+        """)
 
         # Fundamentals Cache
-        cursor.execute('''
+        cursor.execute("""
             CREATE TABLE IF NOT EXISTS fundamentals_cache (
                 ticker TEXT PRIMARY KEY,
                 data TEXT,
@@ -42,10 +42,10 @@ class CacheManager:
                 timestamp REAL,
                 ttl INTEGER
             )
-        ''')
+        """)
 
         # News Cache
-        cursor.execute('''
+        cursor.execute("""
             CREATE TABLE IF NOT EXISTS news_cache (
                 ticker TEXT PRIMARY KEY,
                 data TEXT,
@@ -53,10 +53,10 @@ class CacheManager:
                 timestamp REAL,
                 ttl INTEGER
             )
-        ''')
+        """)
 
         # Sentiment Cache
-        cursor.execute('''
+        cursor.execute("""
             CREATE TABLE IF NOT EXISTS sentiment_cache (
                 ticker TEXT PRIMARY KEY,
                 data TEXT,
@@ -64,10 +64,10 @@ class CacheManager:
                 timestamp REAL,
                 ttl INTEGER
             )
-        ''')
+        """)
 
         # API Stats (fuer Rate Limiting)
-        cursor.execute('''
+        cursor.execute("""
             CREATE TABLE IF NOT EXISTS api_stats (
                 api_name TEXT PRIMARY KEY,
                 requests_today INTEGER DEFAULT 0,
@@ -75,7 +75,7 @@ class CacheManager:
                 errors_today INTEGER DEFAULT 0,
                 last_reset TEXT
             )
-        ''')
+        """)
 
         conn.commit()
         conn.close()
@@ -85,10 +85,13 @@ class CacheManager:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        cursor.execute(f'''
+        cursor.execute(
+            f"""
             SELECT data, source, timestamp, ttl FROM {table}
             WHERE ticker = ?
-        ''', (ticker.upper(),))
+        """,
+            (ticker.upper(),),
+        )
 
         row = cursor.fetchone()
         conn.close()
@@ -107,10 +110,13 @@ class CacheManager:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        cursor.execute(f'''
+        cursor.execute(
+            f"""
             INSERT OR REPLACE INTO {table} (ticker, data, source, timestamp, ttl)
             VALUES (?, ?, ?, ?, ?)
-        ''', (ticker.upper(), json.dumps(data), source, datetime.now().timestamp(), ttl))
+        """,
+            (ticker.upper(), json.dumps(data), source, datetime.now().timestamp(), ttl),
+        )
 
         conn.commit()
         conn.close()
@@ -121,12 +127,12 @@ class CacheManager:
         cursor = conn.cursor()
 
         if table and ticker:
-            cursor.execute(f'DELETE FROM {table} WHERE ticker = ?', (ticker.upper(),))
+            cursor.execute(f"DELETE FROM {table} WHERE ticker = ?", (ticker.upper(),))
         elif table:
-            cursor.execute(f'DELETE FROM {table}')
+            cursor.execute(f"DELETE FROM {table}")
         else:
-            for t in ['quotes_cache', 'fundamentals_cache', 'news_cache', 'sentiment_cache']:
-                cursor.execute(f'DELETE FROM {t}')
+            for t in ["quotes_cache", "fundamentals_cache", "news_cache", "sentiment_cache"]:
+                cursor.execute(f"DELETE FROM {t}")
 
         conn.commit()
         conn.close()
@@ -137,8 +143,8 @@ class CacheManager:
         cursor = conn.cursor()
 
         stats = {}
-        for table in ['quotes_cache', 'fundamentals_cache', 'news_cache', 'sentiment_cache']:
-            cursor.execute(f'SELECT COUNT(*) FROM {table}')
+        for table in ["quotes_cache", "fundamentals_cache", "news_cache", "sentiment_cache"]:
+            cursor.execute(f"SELECT COUNT(*) FROM {table}")
             stats[table] = cursor.fetchone()[0]
 
         conn.close()
@@ -149,11 +155,14 @@ class CacheManager:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        today = datetime.now().strftime('%Y-%m-%d')
+        today = datetime.now().strftime("%Y-%m-%d")
 
-        cursor.execute('''
+        cursor.execute(
+            """
             SELECT requests_today, errors_today, last_reset FROM api_stats WHERE api_name = ?
-        ''', (api_name,))
+        """,
+            (api_name,),
+        )
         row = cursor.fetchone()
 
         if row:
@@ -165,15 +174,21 @@ class CacheManager:
             if not success:
                 errors += 1
 
-            cursor.execute('''
+            cursor.execute(
+                """
                 UPDATE api_stats SET requests_today = ?, errors_today = ?,
                 last_request = ?, last_reset = ? WHERE api_name = ?
-            ''', (requests, errors, datetime.now().timestamp(), today, api_name))
+            """,
+                (requests, errors, datetime.now().timestamp(), today, api_name),
+            )
         else:
-            cursor.execute('''
+            cursor.execute(
+                """
                 INSERT INTO api_stats (api_name, requests_today, errors_today, last_request, last_reset)
                 VALUES (?, 1, ?, ?, ?)
-            ''', (api_name, 0 if success else 1, datetime.now().timestamp(), today))
+            """,
+                (api_name, 0 if success else 1, datetime.now().timestamp(), today),
+            )
 
         conn.commit()
         conn.close()
@@ -183,17 +198,17 @@ class CacheManager:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        cursor.execute('SELECT * FROM api_stats WHERE api_name = ?', (api_name,))
+        cursor.execute("SELECT * FROM api_stats WHERE api_name = ?", (api_name,))
         row = cursor.fetchone()
         conn.close()
 
         if row:
             return {
-                'api_name': row[0],
-                'requests_today': row[1],
-                'last_request': row[2],
-                'errors_today': row[3],
-                'last_reset': row[4]
+                "api_name": row[0],
+                "requests_today": row[1],
+                "last_request": row[2],
+                "errors_today": row[3],
+                "last_reset": row[4],
             }
         return {}
 

@@ -10,10 +10,10 @@ from .watchlist import render_watchlist
 from .settings import render_settings
 
 __all__ = [
-    'render_heatmap',
-    'render_analysis',
-    'render_news',
-    'render_screener',
-    'render_watchlist',
-    'render_settings',
+    "render_heatmap",
+    "render_analysis",
+    "render_news",
+    "render_screener",
+    "render_watchlist",
+    "render_settings",
 ]

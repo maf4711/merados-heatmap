@@ -68,11 +68,13 @@ class TestCalculateScore:
         assert scores["growth"] == 20
 
     def test_health_low_debt(self):
-        scores = calculate_score({
-            "debt_to_equity": 0.3,
-            "current_ratio": 2.0,
-            "free_cashflow": 1_000_000,
-        })
+        scores = calculate_score(
+            {
+                "debt_to_equity": 0.3,
+                "current_ratio": 2.0,
+                "free_cashflow": 1_000_000,
+            }
+        )
         assert scores["health"] == 15
 
     def test_dividend_high_yield(self):
@@ -90,11 +92,18 @@ class TestCalculateScore:
     def test_strong_buy_rating(self):
         # Construct data that yields >= 75 points
         data = {
-            "pe_ratio": 12, "peg_ratio": 0.8, "price_to_book": 1.5,
-            "profit_margin": 0.25, "roe": 0.25,
-            "revenue_growth": 0.25, "earnings_growth": 0.25,
-            "debt_to_equity": 0.3, "current_ratio": 2.0, "free_cashflow": 1_000_000,
-            "dividend_yield": 0.05, "recommendation": "strong_buy",
+            "pe_ratio": 12,
+            "peg_ratio": 0.8,
+            "price_to_book": 1.5,
+            "profit_margin": 0.25,
+            "roe": 0.25,
+            "revenue_growth": 0.25,
+            "earnings_growth": 0.25,
+            "debt_to_equity": 0.3,
+            "current_ratio": 2.0,
+            "free_cashflow": 1_000_000,
+            "dividend_yield": 0.05,
+            "recommendation": "strong_buy",
         }
         scores = calculate_score(data)
         assert scores["rating"] == "STRONG BUY"
@@ -103,8 +112,11 @@ class TestCalculateScore:
     def test_rating_thresholds(self):
         # BUY: 60-74
         data = {
-            "pe_ratio": 12, "profit_margin": 0.25, "roe": 0.25,
-            "revenue_growth": 0.25, "earnings_growth": 0.25,
+            "pe_ratio": 12,
+            "profit_margin": 0.25,
+            "roe": 0.25,
+            "revenue_growth": 0.25,
+            "earnings_growth": 0.25,
             "debt_to_equity": 0.3,
         }
         scores = calculate_score(data)
@@ -120,20 +132,24 @@ class TestCalculateDCF:
         assert "error" in result
 
     def test_negative_fcf_returns_error(self):
-        result = calculate_dcf({
-            "free_cashflow": -100,
-            "market_cap": 1_000_000,
-            "price": 100,
-        })
+        result = calculate_dcf(
+            {
+                "free_cashflow": -100,
+                "market_cap": 1_000_000,
+                "price": 100,
+            }
+        )
         assert "error" in result
 
     def test_valid_dcf_returns_fair_value(self):
-        result = calculate_dcf({
-            "free_cashflow": 50_000_000,
-            "market_cap": 1_000_000_000,
-            "price": 100,
-            "revenue_growth": 0.10,
-        })
+        result = calculate_dcf(
+            {
+                "free_cashflow": 50_000_000,
+                "market_cap": 1_000_000_000,
+                "price": 100,
+                "revenue_growth": 0.10,
+            }
+        )
         assert "fair_value" in result
         assert "upside_percent" in result
         assert "verdict" in result
@@ -141,20 +157,24 @@ class TestCalculateDCF:
 
     def test_dcf_verdict_undervalued(self):
         # Very high FCF relative to market cap -> undervalued
-        result = calculate_dcf({
-            "free_cashflow": 500_000_000,
-            "market_cap": 1_000_000_000,
-            "price": 100,
-            "revenue_growth": 0.15,
-        })
+        result = calculate_dcf(
+            {
+                "free_cashflow": 500_000_000,
+                "market_cap": 1_000_000_000,
+                "price": 100,
+                "revenue_growth": 0.15,
+            }
+        )
         assert result["verdict"] == "UNDERVALUED"
 
     def test_dcf_growth_capped(self):
         # Growth > 30% should be capped to 30%
-        result = calculate_dcf({
-            "free_cashflow": 50_000_000,
-            "market_cap": 1_000_000_000,
-            "price": 100,
-            "revenue_growth": 0.50,
-        })
+        result = calculate_dcf(
+            {
+                "free_cashflow": 50_000_000,
+                "market_cap": 1_000_000_000,
+                "price": 100,
+                "revenue_growth": 0.50,
+            }
+        )
         assert "fair_value" in result

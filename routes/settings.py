@@ -18,12 +18,15 @@ def render_settings():
     Set environment variables or create a `.env` file:
     """)
 
-    st.code("""
+    st.code(
+        """
 # .env file
 FMP_API_KEY=your_key_here          # financialmodelingprep.com (250/day free)
 FINNHUB_API_KEY=your_key_here      # finnhub.io (60/min free)
 ALPHA_VANTAGE_API_KEY=your_key_here # alphavantage.co (25/day free)
-    """, language="bash")
+    """,
+        language="bash",
+    )
 
     st.markdown("### 📡 API Status")
 
@@ -37,13 +40,13 @@ ALPHA_VANTAGE_API_KEY=your_key_here # alphavantage.co (25/day free)
                 st.markdown(f"**{api.upper()}**")
 
             with col2:
-                if info['available']:
+                if info["available"]:
                     st.success("✅ Connected")
                 else:
                     st.error("❌ Not configured")
 
             with col3:
-                stats = info.get('stats', {})
+                stats = info.get("stats", {})
                 if stats:
                     st.caption(f"Requests today: {stats.get('requests_today', 0)}")
     else:
