@@ -16,7 +16,7 @@ numpy>=1.24.0
 
 # HTTP & API
 requests>=2.31.0
-aiohttp>=3.9.0
+aiohttp>=3.14.0
 
 # Caching
 # SQLite ist in Python Standard Library enthalten
