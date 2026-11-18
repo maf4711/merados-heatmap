@@ -6,9 +6,9 @@ import streamlit as st
 
 from utils import (
     SECTOR_STOCKS,
-    fetch_sector_data,
-    create_treemap,
     create_sector_chart,
+    create_treemap,
+    fetch_sector_data,
 )
 
 
@@ -35,36 +35,43 @@ def render_heatmap():
 
         with col1:
             st.markdown(
-                f'<div class="metric-card"><div style="font-size:2rem;font-weight:700;">{gainers}</div><div>📈 Gainers</div></div>',
+                '<div class="metric-card">'
+                f'<div style="font-size:2rem;font-weight:700;">{gainers}</div>'
+                "<div>📈 Gainers</div></div>",
                 unsafe_allow_html=True,
             )
 
         with col2:
             st.markdown(
-                f'<div class="metric-card" style="background:linear-gradient(135deg,#ef4444,#dc2626);"><div style="font-size:2rem;font-weight:700;">{losers}</div><div>📉 Losers</div></div>',
+                '<div class="metric-card" style="background:linear-gradient(135deg,#ef4444,#dc2626);">'
+                f'<div style="font-size:2rem;font-weight:700;">{losers}</div>'
+                "<div>📉 Losers</div></div>",
                 unsafe_allow_html=True,
             )
 
         with col3:
             color = "#10b981" if avg_change >= 0 else "#ef4444"
             st.markdown(
-                f'<div class="metric-card-neutral"><div style="font-size:2rem;font-weight:700;color:{color};">{avg_change:+.2f}%</div><div>Ø Change</div></div>',
+                '<div class="metric-card-neutral">'
+                f'<div style="font-size:2rem;font-weight:700;color:{color};">{avg_change:+.2f}%</div>'
+                "<div>Ø Change</div></div>",
                 unsafe_allow_html=True,
             )
 
         with col4:
-            q_class = (
-                "quality-high" if avg_quality >= 80 else ("quality-medium" if avg_quality >= 60 else "quality-low")
-            )
             st.markdown(
-                f'<div class="metric-card-neutral"><div style="font-size:2rem;font-weight:700;">{avg_quality:.0f}</div><div>Data Quality</div></div>',
+                '<div class="metric-card-neutral">'
+                f'<div style="font-size:2rem;font-weight:700;">{avg_quality:.0f}</div>'
+                "<div>Data Quality</div></div>",
                 unsafe_allow_html=True,
             )
 
         with col5:
             if best is not None:
                 st.markdown(
-                    f'<div class="metric-card-neutral"><div style="font-size:1.5rem;font-weight:700;color:#10b981;">{best["Ticker"]}</div><div>🏆 +{best["Change %"]:.2f}%</div></div>',
+                    '<div class="metric-card-neutral">'
+                    f'<div style="font-size:1.5rem;font-weight:700;color:#10b981;">{best["Ticker"]}</div>'
+                    f"<div>🏆 +{best['Change %']:.2f}%</div></div>",
                     unsafe_allow_html=True,
                 )
 

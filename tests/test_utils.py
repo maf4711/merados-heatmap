@@ -2,8 +2,6 @@
 Tests for utils.py: calculate_score, calculate_dcf, constants
 """
 
-import pytest
-
 # We need to mock streamlit before importing utils, since utils imports it
 import sys
 from unittest.mock import MagicMock
@@ -16,7 +14,12 @@ sys.modules["streamlit"] = st_mock
 # Also stub charts module (imports plotly etc.)
 sys.modules["charts"] = MagicMock()
 
-from utils import calculate_score, calculate_dcf, SECTOR_STOCKS, KNOWN_PEERS
+from utils import (  # noqa: E402 — install module stubs before importing utils
+    KNOWN_PEERS,
+    SECTOR_STOCKS,
+    calculate_dcf,
+    calculate_score,
+)
 
 
 # ---------------------------------------------------------------------------
@@ -38,7 +41,7 @@ class TestConstants:
 
 
 # ---------------------------------------------------------------------------
-# calculate_score
+# calculate_score  # noqa: E402 — install module stubs before importing utils
 # ---------------------------------------------------------------------------
 class TestCalculateScore:
     def test_empty_data_returns_zero_total(self):

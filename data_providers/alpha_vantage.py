@@ -2,12 +2,13 @@
 meradOS Heatmap - Alpha Vantage Provider (Fallback)
 """
 
-import requests
 from typing import Dict, Optional
 
+import requests
+
+from .cache import cache
 from .config import ALPHA_VANTAGE_API_KEY, ALPHA_VANTAGE_BASE_URL
 from .quality import DataSource
-from .cache import cache
 
 
 class AlphaVantageProvider:
@@ -44,7 +45,7 @@ class AlphaVantageProvider:
                         "volume": int(q.get("06. volume", 0)),
                         "_source": DataSource.ALPHA_VANTAGE.value,
                     }
-        except:
+        except Exception:
             cache.track_api_call("alpha_vantage", False)
         return None
 
@@ -88,6 +89,6 @@ class AlphaVantageProvider:
                         "target_price": float(o.get("AnalystTargetPrice", 0) or 0),
                         "_source": DataSource.ALPHA_VANTAGE.value,
                     }
-        except:
+        except Exception:
             cache.track_api_call("alpha_vantage", False)
         return None

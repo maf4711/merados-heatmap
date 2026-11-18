@@ -2,10 +2,10 @@
 meradOS Heatmap - Watchlist Page
 """
 
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
-from utils import fetch_stock_data_cached, calculate_score, create_comparison_chart
+from utils import calculate_score, create_comparison_chart, fetch_stock_data_cached
 
 
 def render_watchlist():

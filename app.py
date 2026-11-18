@@ -14,26 +14,27 @@ Features:
 Start: streamlit run app.py
 """
 
-import streamlit as st
 import warnings
 
-warnings.filterwarnings("ignore")
+import streamlit as st
 
+from routes import (
+    render_analysis,
+    render_heatmap,
+    render_news,
+    render_screener,
+    render_settings,
+    render_watchlist,
+)
 from utils import (
     MULTI_SOURCE_AVAILABLE,
     fetch_stock_data_cached,
     get_api_status,
 )
-from routes import (
-    render_heatmap,
-    render_analysis,
-    render_news,
-    render_screener,
-    render_watchlist,
-    render_settings,
-)
 
 # ============================================================================
+warnings.filterwarnings("ignore")
+
 # PAGE CONFIG
 # ============================================================================
 
@@ -149,7 +150,9 @@ st.markdown(
 # ============================================================================
 
 st.sidebar.markdown(
-    '<div style="font-size:1.8rem;font-weight:700;text-align:center;padding:1rem;background:linear-gradient(90deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">🔥 meradOS</div>',
+    '<div style="font-size:1.8rem;font-weight:700;text-align:center;padding:1rem;'
+    "background:linear-gradient(90deg,#667eea,#764ba2);"
+    '-webkit-background-clip:text;-webkit-text-fill-color:transparent;">🔥 meradOS</div>',
     unsafe_allow_html=True,
 )
 st.sidebar.markdown("---")

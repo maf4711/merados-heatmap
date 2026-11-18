@@ -2,10 +2,10 @@
 meradOS Heatmap - Screener Page
 """
 
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
-from utils import SECTOR_STOCKS, fetch_stock_data_cached, fetch_sector_data
+from utils import SECTOR_STOCKS, fetch_sector_data, fetch_stock_data_cached
 
 
 def render_screener():

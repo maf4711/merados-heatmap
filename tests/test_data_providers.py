@@ -2,15 +2,12 @@
 Tests for data_providers: DataQuality, CacheManager
 """
 
-import os
-import sqlite3
-import tempfile
 from datetime import datetime
 
 import pytest
 
-from data_providers.quality import DataSource, DataQuality
 from data_providers.cache import CacheManager
+from data_providers.quality import DataQuality, DataSource
 
 
 # ---------------------------------------------------------------------------

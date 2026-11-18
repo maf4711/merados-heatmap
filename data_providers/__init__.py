@@ -13,43 +13,43 @@ Prioritaet: FMP -> Finnhub -> Alpha Vantage -> yfinance
 """
 
 # Configuration
-from .config import (
-    FMP_API_KEY,
-    FINNHUB_API_KEY,
-    ALPHA_VANTAGE_API_KEY,
-    CACHE_DB_PATH,
-    CACHE_TTL_QUOTES,
-    CACHE_TTL_FUNDAMENTALS,
-    CACHE_TTL_NEWS,
-    FMP_BASE_URL,
-    FINNHUB_BASE_URL,
-    ALPHA_VANTAGE_BASE_URL,
-)
-
-# Quality
-from .quality import DataSource, DataQuality
+from .alpha_vantage import AlphaVantageProvider
 
 # Cache
 from .cache import CacheManager, cache
-
-# Providers
-from .fmp import FMPProvider
-from .finnhub import FinnhubProvider
-from .alpha_vantage import AlphaVantageProvider
-from .yfinance_provider import YFinanceProvider
+from .config import (
+    ALPHA_VANTAGE_API_KEY,
+    ALPHA_VANTAGE_BASE_URL,
+    CACHE_DB_PATH,
+    CACHE_TTL_FUNDAMENTALS,
+    CACHE_TTL_NEWS,
+    CACHE_TTL_QUOTES,
+    FINNHUB_API_KEY,
+    FINNHUB_BASE_URL,
+    FMP_API_KEY,
+    FMP_BASE_URL,
+)
 
 # Fetcher & Convenience Functions
 from .fetcher import (
     MultiSourceFetcher,
-    fetcher,
-    get_stock_data,
-    get_quote,
-    get_news,
-    get_sentiment,
     clear_cache,
-    get_cache_stats,
+    fetcher,
     get_api_status,
+    get_cache_stats,
+    get_news,
+    get_quote,
+    get_sentiment,
+    get_stock_data,
 )
+from .finnhub import FinnhubProvider
+
+# Providers
+from .fmp import FMPProvider
+
+# Quality
+from .quality import DataQuality, DataSource
+from .yfinance_provider import YFinanceProvider
 
 __all__ = [
     # Config

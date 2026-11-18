@@ -2,9 +2,10 @@
 meradOS Heatmap - Yahoo Finance Provider (Final Fallback)
 """
 
-import yfinance as yf
 from datetime import datetime
 from typing import Dict, List, Optional
+
+import yfinance as yf
 
 from .quality import DataSource
 
@@ -42,7 +43,7 @@ class YFinanceProvider:
                 "market_cap": info.get("marketCap"),
                 "_source": DataSource.YFINANCE.value,
             }
-        except:
+        except Exception:
             return None
 
     @staticmethod
@@ -90,7 +91,7 @@ class YFinanceProvider:
                 "analyst_count": info.get("numberOfAnalystOpinions"),
                 "_source": DataSource.YFINANCE.value,
             }
-        except:
+        except Exception:
             return None
 
     @staticmethod
@@ -115,6 +116,6 @@ class YFinanceProvider:
                     }
                     for n in news[:10]
                 ]
-        except:
+        except Exception:
             pass
         return None

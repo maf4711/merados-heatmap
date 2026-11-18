@@ -2,11 +2,12 @@
 meradOS Heatmap - Chart Functions
 """
 
+from typing import List
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
-from typing import List
 
 
 def create_treemap(df: pd.DataFrame) -> go.Figure:

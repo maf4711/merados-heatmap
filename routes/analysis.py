@@ -2,17 +2,17 @@
 meradOS Heatmap - Analysis Page
 """
 
-import streamlit as st
 import pandas as pd
+import streamlit as st
 
 from utils import (
-    MULTI_SOURCE_AVAILABLE,
     KNOWN_PEERS,
-    fetch_stock_data_cached,
-    calculate_score,
+    MULTI_SOURCE_AVAILABLE,
     calculate_dcf,
-    create_price_chart,
+    calculate_score,
     create_comparison_chart,
+    create_price_chart,
+    fetch_stock_data_cached,
     get_news,
     get_sentiment,
 )
@@ -63,7 +63,8 @@ def render_analysis():
             with col4:
                 st.markdown(
                     f"""
-                <div style="background:{scores["color"]};padding:1rem;border-radius:10px;text-align:center;color:white;">
+                <div style="background:{scores["color"]};padding:1rem;border-radius:10px;
+                    text-align:center;color:white;">
                     <div style="font-size:1.5rem;font-weight:700;">{scores["percentage"]:.0f}%</div>
                     <div>{scores["rating"]}</div>
                 </div>
@@ -138,7 +139,8 @@ def _render_dcf(dcf):
         verdict_colors = {"UNDERVALUED": "#10b981", "OVERVALUED": "#ef4444", "FAIR VALUE": "#fbbf24"}
         st.markdown(
             f"""
-        <div style="background:{verdict_colors.get(dcf["verdict"], "#fbbf24")};padding:1rem;border-radius:12px;text-align:center;color:white;margin-top:1rem;">
+        <div style="background:{verdict_colors.get(dcf["verdict"], "#fbbf24")};padding:1rem;
+             border-radius:12px;text-align:center;color:white;margin-top:1rem;">
             <h3 style="margin:0;">{dcf["verdict"]}</h3>
         </div>
         """,

@@ -2,13 +2,14 @@
 meradOS Heatmap - Finnhub Provider (News & Sentiment)
 """
 
-import requests
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
 
+import requests
+
+from .cache import cache
 from .config import FINNHUB_API_KEY, FINNHUB_BASE_URL
 from .quality import DataSource
-from .cache import cache
 
 
 class FinnhubProvider:
@@ -43,7 +44,7 @@ class FinnhubProvider:
                         "previous_close": q.get("pc"),
                         "_source": DataSource.FINNHUB.value,
                     }
-        except:
+        except Exception:
             cache.track_api_call("finnhub", False)
         return None
 
@@ -77,7 +78,7 @@ class FinnhubProvider:
                     }
                     for n in news[:15]
                 ]
-        except:
+        except Exception:
             cache.track_api_call("finnhub", False)
         return None
 
@@ -110,7 +111,7 @@ class FinnhubProvider:
                     "sector_avg_news_score": data.get("sectorAverageNewsScore", 0),
                     "_source": DataSource.FINNHUB.value,
                 }
-        except:
+        except Exception:
             cache.track_api_call("finnhub", False)
         return None
 
@@ -148,6 +149,6 @@ class FinnhubProvider:
                         "total_analysts": total,
                         "_source": DataSource.FINNHUB.value,
                     }
-        except:
+        except Exception:
             cache.track_api_call("finnhub", False)
         return None

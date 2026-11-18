@@ -2,35 +2,62 @@
 meradOS Heatmap - Shared Utilities, Constants, Data Functions
 """
 
-import streamlit as st
+from typing import Dict
+
 import pandas as pd
-from typing import Dict, List
+import streamlit as st
 
 # Import Multi-Source Data Providers
 try:
     from data_providers import (
-        MultiSourceFetcher,
+        ALPHA_VANTAGE_API_KEY as ALPHA_VANTAGE_API_KEY,
+    )
+    from data_providers import (
+        FINNHUB_API_KEY as FINNHUB_API_KEY,
+    )
+    from data_providers import (
+        FMP_API_KEY as FMP_API_KEY,
+    )
+    from data_providers import (
+        DataQuality as DataQuality,
+    )
+    from data_providers import (
+        DataSource as DataSource,
+    )
+    from data_providers import (
+        MultiSourceFetcher as MultiSourceFetcher,
+    )
+    from data_providers import (
+        clear_cache as clear_cache,
+    )
+    from data_providers import (
+        get_api_status as get_api_status,
+    )
+    from data_providers import (
+        get_cache_stats as get_cache_stats,
+    )
+    from data_providers import (
+        get_news as get_news,
+    )
+    from data_providers import (
+        get_quote as get_quote,
+    )
+    from data_providers import (
+        get_sentiment as get_sentiment,
+    )
+    from data_providers import (
         get_stock_data,
-        get_quote,
-        get_news,
-        get_sentiment,
-        get_cache_stats,
-        get_api_status,
-        clear_cache,
-        DataSource,
-        DataQuality,
-        FMP_API_KEY,
-        FINNHUB_API_KEY,
-        ALPHA_VANTAGE_API_KEY,
     )
 
     MULTI_SOURCE_AVAILABLE = True
 except ImportError:
     MULTI_SOURCE_AVAILABLE = False
-    import yfinance as yf
 
 # Re-export chart functions so existing imports from utils still work
-from charts import create_treemap, create_sector_chart, create_price_chart, create_comparison_chart
+from charts import create_comparison_chart as create_comparison_chart
+from charts import create_price_chart as create_price_chart
+from charts import create_sector_chart as create_sector_chart
+from charts import create_treemap as create_treemap
 
 # ============================================================================
 # CONSTANTS
@@ -124,7 +151,7 @@ def fetch_yfinance_data(ticker: str) -> Dict:
             "52w_low": info.get("fiftyTwoWeekLow"),
             "beta": info.get("beta"),
         }
-    except:
+    except Exception:
         return {"ticker": ticker, "error": "Failed to fetch"}
 
 
@@ -136,7 +163,7 @@ def fetch_historical_data(ticker: str, period: str = "1y") -> pd.DataFrame:
 
         stock = yf.Ticker(ticker)
         return stock.history(period=period)
-    except:
+    except Exception:
         return pd.DataFrame()
 
 
@@ -162,7 +189,7 @@ def fetch_sector_data(sector_stocks: Dict, max_per_sector: int = 10) -> pd.DataF
                             "Quality": quality.get("overall_score", 70) if isinstance(quality, dict) else 70,
                         }
                     )
-            except:
+            except Exception:
                 continue
 
     return pd.DataFrame(all_data)

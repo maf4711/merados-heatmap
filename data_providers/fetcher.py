@@ -5,19 +5,16 @@ meradOS Heatmap - Multi-Source Data Fetcher
 from datetime import datetime
 from typing import Dict, List, Tuple
 
+from .alpha_vantage import AlphaVantageProvider
+from .cache import cache
 from .config import (
-    FMP_API_KEY,
-    FINNHUB_API_KEY,
-    ALPHA_VANTAGE_API_KEY,
-    CACHE_TTL_QUOTES,
     CACHE_TTL_FUNDAMENTALS,
     CACHE_TTL_NEWS,
+    CACHE_TTL_QUOTES,
 )
-from .quality import DataSource, DataQuality
-from .cache import cache
-from .fmp import FMPProvider
 from .finnhub import FinnhubProvider
-from .alpha_vantage import AlphaVantageProvider
+from .fmp import FMPProvider
+from .quality import DataQuality, DataSource
 from .yfinance_provider import YFinanceProvider
 
 

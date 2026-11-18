@@ -6,7 +6,7 @@ Usage: python -m data_providers [TICKER]
 
 import sys
 
-from . import get_stock_data, get_news, get_sentiment, get_api_status
+from . import get_api_status, get_news, get_sentiment, get_stock_data
 
 
 def main():
@@ -27,16 +27,16 @@ def main():
     print(f"\n📊 Lade Daten fuer {ticker}...")
     data, quality = get_stock_data(ticker)
 
-    print(f"\n💰 Quote:")
+    print("\n💰 Quote:")
     print(f"   Price: ${data.get('price', 'N/A')}")
     print(f"   Change: {data.get('change_percent', 'N/A')}%")
 
-    print(f"\n📈 Fundamentals:")
+    print("\n📈 Fundamentals:")
     print(f"   P/E: {data.get('pe_ratio', 'N/A')}")
     print(f"   ROE: {data.get('roe', 'N/A')}")
     print(f"   Profit Margin: {data.get('profit_margin', 'N/A')}")
 
-    print(f"\n⭐ Data Quality:")
+    print("\n⭐ Data Quality:")
     print(f"   Overall Score: {quality.get('overall_score', 'N/A')}/100")
     print(f"   Quote Source: {quality.get('quote', {}).get('source', 'N/A')}")
     print(f"   Fundamentals Source: {quality.get('fundamentals', {}).get('source', 'N/A')}")
@@ -51,7 +51,7 @@ def main():
     # Sentiment
     sentiment = get_sentiment(ticker)
     if sentiment:
-        print(f"\n🎭 Sentiment:")
+        print("\n🎭 Sentiment:")
         print(f"   Bullish: {sentiment.get('bullish_percent', 'N/A')}%")
         print(f"   Bearish: {sentiment.get('bearish_percent', 'N/A')}%")
 

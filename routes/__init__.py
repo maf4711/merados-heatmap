@@ -2,12 +2,12 @@
 meradOS Heatmap - Route Modules
 """
 
-from .heatmap import render_heatmap
 from .analysis import render_analysis
+from .heatmap import render_heatmap
 from .news import render_news
 from .screener import render_screener
-from .watchlist import render_watchlist
 from .settings import render_settings
+from .watchlist import render_watchlist
 
 __all__ = [
     "render_heatmap",

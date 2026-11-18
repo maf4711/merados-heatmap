@@ -4,7 +4,7 @@ meradOS Heatmap - Settings Page
 
 import streamlit as st
 
-from utils import MULTI_SOURCE_AVAILABLE, get_api_status, get_cache_stats, clear_cache
+from utils import MULTI_SOURCE_AVAILABLE, clear_cache, get_api_status, get_cache_stats
 
 
 def render_settings():

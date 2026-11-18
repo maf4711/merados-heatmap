@@ -2,12 +2,13 @@
 meradOS Heatmap - Financial Modeling Prep Provider (SEC-Daten)
 """
 
-import requests
 from typing import Dict, List, Optional
 
+import requests
+
+from .cache import cache
 from .config import FMP_API_KEY, FMP_BASE_URL
 from .quality import DataSource
-from .cache import cache
 
 
 class FMPProvider:
@@ -61,7 +62,7 @@ class FMPProvider:
                         "exchange": q.get("exchange"),
                         "_source": DataSource.FMP.value,
                     }
-        except Exception as e:
+        except Exception:
             cache.track_api_call("fmp", False)
         return None
 
@@ -134,7 +135,7 @@ class FMPProvider:
                         "dcf": profile.get("dcf"),
                         "_source": DataSource.FMP.value,
                     }
-        except Exception as e:
+        except Exception:
             cache.track_api_call("fmp", False)
         return None
 
@@ -163,6 +164,6 @@ class FMPProvider:
                     }
                     for n in news[:limit]
                 ]
-        except:
+        except Exception:
             cache.track_api_call("fmp", False)
         return None
